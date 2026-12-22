@@ -1,0 +1,46 @@
+@base = http://localhost:3000
+
+### Cek server
+GET {{base}}/health
+
+### Daftar produk publik
+GET {{base}}/products
+
+### ID tidak valid
+GET {{base}}/products/abc
+
+### Belum login tidak boleh menambah produk
+POST {{base}}/products
+Content-Type: application/json
+
+{"name":"Mouse Baru","price":75000,"stock":4}
+
+### Login (gunakan akun dari seed; simpan cookie untuk request berikutnya)
+POST {{base}}/login
+Content-Type: application/json
+
+{"email":"admin@lab.test","password":"Admin123!"}
+
+### Produk tidak valid harus ditolak (sudah login)
+POST {{base}}/products
+Content-Type: application/json
+
+{"name":"","price":-1,"stock":2.5}
+
+### Logout
+POST {{base}}/logout
+
+### Login staff
+POST {{base}}/login
+Content-Type: application/json
+
+{"email":"staff@lab.test","password":"Staff123!"}
+
+### Staff tidak boleh menghapus (harus 403)
+DELETE {{base}}/products/1
+
+### Logout staff
+POST {{base}}/logout
+
+### Sesi sudah tidak berlaku (harus 401)
+GET {{base}}/me
