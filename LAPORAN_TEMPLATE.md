@@ -26,17 +26,17 @@ Nama / NPM: Aura Rizky Ramadhani / 12525010
 
 ## Daftar perubahan
 
-| Bagian                               | Sebelum                                       | Sesudah                                                                | Alasan                                       |
-| ------------------------------------ | --------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
-| Penamaan                             | `numId`, `session`, `x`, `v`, `u`, `s`, `sid` | `parseProductId`, `getSession`, `body`, `user`, `session`, `sessionId` | Maksud kode langsung terbaca                 |
-| Cek login                            | Diulang di `/me`, POST, PUT, DELETE           | Middleware `requireLogin`                                              | Menghilangkan duplikasi                      |
-| Cek role                             | `if` di dalam handler DELETE                  | Middleware `requireAdmin`                                              | Hak akses terpisah dari logika hapus         |
-| Query database                       | Ditulis di dalam handler                      | Fungsi repository                                                      | Akses data terpusat                          |
-| Autentikasi, session, cek produk ada | Bercampur di handler                          | Fungsi service                                                         | Aturan bisnis terpisah dari HTTP             |
-| Handler                              | Fungsi anonim di route                        | Fungsi controller bernama                                              | Route hanya mengarahkan                      |
-| Route produk                         | Menempel pada `app`                           | `productRoutes` di `/products`                                         | Route produk terkelompok                     |
-| Validasi produk                      | Satu `if` panjang                             | `parseProductInput` dengan fungsi bantu                                | Lebih mudah dibaca dan diuji                 |
-| `db/client.ts` (perbaikan bug)       | `{ schema }`                                  | `{ schema, mode: 'default' }`                                          | Tanpa `mode`, aplikasi error saat dijalankan |
+| Bagian                               | Sebelum                                       | Sesudah                                                               | Alasan                                       |
+| ------------------------------------ | --------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------- |
+| Penamaan                             | `numId`, `session`, `x`, `v`, `u`, `s`, `sid` | `parseProductId`, `getSession`, `body`, `user`,`session`, `sessionId` | Maksud kode langsung terbaca                 |
+| Cek login                            | Diulang di `/me`, POST, PUT, DELETE           | Middleware `requireLogin`                                             | Menghilangkan duplikasi                      |
+| Cek role                             | `if` di dalam handler DELETE                  | Middleware `requireAdmin`                                             | Hak akses terpisah dari logika hapus         |
+| Query database                       | Ditulis di dalam handler                      | Fungsi repository                                                     | Akses data terpusat                          |
+| Autentikasi, session, cek produk ada | Bercampur di handler                          | Fungsi service                                                        | Aturan bisnis terpisah dari HTTP             |
+| Handler                              | Fungsi anonim di route                        | Fungsi controller bernama                                             | Route hanya mengarahkan                      |
+| Route produk                         | Menempel pada `app`                           | `productRoutes` di `/products`                                        | Route produk terkelompok                     |
+| Validasi produk                      | Satu `if` panjang                             | `parseProductInput` dengan fungsi bantu                               | Lebih mudah dibaca dan diuji                 |
+| `db/client.ts` (perbaikan bug)       | `{ schema }`                                  | `{ schema, mode: 'default' }`                                         | Tanpa `mode`, aplikasi error saat dijalankan |
 
 Catatan: lapisan dipisahkan sebagai bagian-bagian di dalam satu file `src/index.ts` agar versi sebelum dan sesudah bisa diuji bergantian, belum dipecah ke folder terpisah.
 
@@ -74,11 +74,13 @@ Commit penting:
 
 ## Review teman
 
+Reviewer: Aten Alfarizi
+
 Tiga masukan spesifik:
 
-1. ............
-2. ............
-3. ............
+1. Route, middleware, controller, service, dan repository masih berada dalam satu file `src/index.ts`. Sebaiknya dipecah ke folder masing-masing supaya lebih mudah dicari dan dirawat.
+2. `listProducts`, `showProduct`, dan `createProduct` masih memanggil repository langsung dari controller. Sebaiknya lewat service agar alur antar lapisan konsisten.
+3. Validasi nama produk belum membatasi panjang maksimal, padahal kolom database hanya 150 karakter. Nama yang lebih panjang berisiko menyebabkan error 500.
 
 ## Refleksi
 
